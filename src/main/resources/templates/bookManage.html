@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>책 관리</title>
+</head>
+<body>
+  <h1>책 검색</h1>
+  <p>
+    <label for="search">검색:</label>
+    <input type="text" id="search" name="title" th:value="${search}" required />
+    <button id="search-btn">검색</button>
+  </p>
+  <h1>책 등록</h1>
+  <form th:action="@{/books}" method="post">
+    <p>
+      <label for="isbn">ISBN:</label>
+      <input type="text" id="isbn" name="isbn" required />
+    </p>
+    <p>
+      <label for="title">제목:</label>
+      <input type="text" id="title" name="title" required />
+    </p>
+    <p>
+      <label for="author">저자:</label>
+      <input type="text" id="author" name="author" required />
+    </p>
+    <p>
+      <label for="price">가격:</label>
+      <input type="number" id="price" name="price" required />
+    </p>
+    <p>
+      <button type="submit">책 등록하기</button>
+    </p>
+  </form>
+  
+  <h1>책 목록</h1>
+  <table>
+    <thead>
+    <tr>
+      <th>ISBN</th>
+      <th>제목</th>
+      <th>저자</th>
+      <th>가격</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${bookList}">
+      <td th:text="${book.isbn}">ISBN</td>
+      <td>
+        <a th:href="@{/books/{isbn}(isbn=${book.isbn})}" th:text="${book.title}">제목</a>
+      </td>
+      <td th:text="${book.author}">저자</td>
+      <td th:text="${book.price}">가격</td>
+    </tr>
+    </tbody>
+  </table>
+  
+  <script src="/js/books.js"></script>
+</body>
+</html>
